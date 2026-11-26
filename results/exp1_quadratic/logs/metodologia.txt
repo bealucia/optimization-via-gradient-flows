@@ -6,7 +6,7 @@ Figuras principais: 01_estabilidade, 02_geometria,
 03_erro_temporal, 04_rigidez_iteracoes (PNG 300 dpi).
 Análise 1: kappa=100, x0=autovetor rápido, N=20.
 Análise 1: h=0.005, 0.015, 0.020, 0.021; sem parada antecipada e sem zoom.
-Análise 2: dois painéis com mesmo x0=v_min+v_max, h=0.018, N=36, T=0.648.
+Análise 2: dois painéis com mesmo x0=v_min+v_max, h=0.018, N=200, T=3.600.
 Análise 2: eixos espectrais e fluxo contínuo exato x(t)=exp(-At)x0; CSV 02_geometria.csv.
 Análise 3: kappa=100, T=0.05 fixo; N variável; erro em x(T).
 Análise 3: eixo inferior h decrescente; superior N=T/h crescente; referência E_ref(h)=C*h, passando por (0,0) em escala linear.
