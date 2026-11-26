@@ -1,0 +1,25 @@
+{
+  "fonte": "Harder, ECE 204, slides 4--9",
+  "equacao": "sin(s)=0",
+  "s0": 1.6,
+  "limiar_derivada": 0.5,
+  "regra": "Se |cos(s_k)|<0.5: 10 iteracoes de ponto fixo; caso contrario, Newton classico",
+  "primeiro_passo": {
+    "Classico": 35.832532735557315,
+    "Harder_hibrido": 2.7073956996253545
+  },
+  "ponto_critico_final": {
+    "Classico": 31.41592653589793,
+    "Harder_hibrido": 3.1415926535897936
+  },
+  "passo_implicito_aproximado": 2.7073956996253545,
+  "residuo_primeiro_passo": 0.005064814003754692,
+  "iteracoes_internas_primeiro_passo": 10,
+  "estrategia_hibrida": {
+    "status": "Converged",
+    "passos_implicitos_aproximados": 1,
+    "passos_explicitos": 3,
+    "chamadas_hessiana": 25
+  },
+  "nota": "O exemplo ilustra uma raiz proxima, nao uma garantia de encontrá-la."
+}

@@ -14,7 +14,7 @@ from scipy.integrate import solve_ivp
 from src.problems.coupled_nonquadratic import CoupledNonQuadratic
 from src.problems.strongly_convex import StronglyConvex
 from src.methods.euler import forward_euler, backward_euler
-from src.experiments.exp2_nonquadratic import (
+from src.experiments.exp2_robustness_sensitivity import (
     experiment_coupled_trajectories,
     experiment_coupled_sensitivity,
     _coupled_reference_check,
@@ -107,26 +107,26 @@ def test_coupled_analyses_are_reproducible_without_previous_results(tmp_path):
     a=experiment_coupled_trajectories(root=tmp_path,piloto=True)
     b=experiment_coupled_sensitivity(root=tmp_path,piloto=True)
     assert len(a)==4 and len(b)==33
-    base=tmp_path/'exp2_nonquadratic'
+    base=tmp_path/'exp2_robustness_sensitivity'
     for file in (
-        'figures/08_acoplada_trajetorias.png',
-        'figures/09_acoplada_sensibilidade.png',
-        'tables/08_acoplada_trajetorias.csv',
-        'tables/08_acoplada_resumo.csv',
-        'tables/08_acoplada_hessiana_ao_longo_fluxo.csv',
-        'tables/09_acoplada_contracao.csv',
-        'tables/09_acoplada_derivada_cruzada.csv',
-        'logs/08_acoplada_trajetorias_config.json',
-        'logs/09_acoplada_sensibilidade_config.json',
+        'figures/02_acoplada_trajetorias.png',
+        'figures/03_acoplada_sensibilidade.png',
+        'tables/02_acoplada_trajetorias.csv',
+        'tables/02_acoplada_resumo.csv',
+        'tables/02_acoplada_hessiana_ao_longo_fluxo.csv',
+        'tables/03_acoplada_contracao.csv',
+        'tables/03_acoplada_derivada_cruzada.csv',
+        'logs/02_acoplada_trajetorias_config.json',
+        'logs/03_acoplada_sensibilidade_config.json',
     ):
         path=base/file
         assert path.exists() and path.stat().st_size>100
-    with (base/'tables/08_acoplada_resumo.csv').open(encoding='utf8') as fp:
+    with (base/'tables/02_acoplada_resumo.csv').open(encoding='utf8') as fp:
         summary=list(csv.DictReader(fp))
     assert {float(row['h']) for row in summary}=={.15,.6}
     assert all(float(row['T'])==3 for row in summary)
     assert all(float(row['erro_final'])>=0 for row in summary)
-    with (base/'logs/09_acoplada_sensibilidade_config.json').open(encoding='utf8') as fp:
+    with (base/'logs/03_acoplada_sensibilidade_config.json').open(encoding='utf8') as fp:
         cfg=json.load(fp)
     assert cfg['max_erro_variacional']<2e-4
     assert cfg['max_sensibilidade_cruzada']>0.05

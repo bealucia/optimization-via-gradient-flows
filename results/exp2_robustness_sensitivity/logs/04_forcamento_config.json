@@ -1,0 +1,36 @@
+{
+  "problema": "CoupledNonQuadratic",
+  "a": [
+    1.2,
+    0.8
+  ],
+  "solver_referencia": [
+    "Radau",
+    "DOP853"
+  ],
+  "comparacao": "As cotas contínua e discretas usam m*, L*; mesmos t_k.",
+  "cenarios": [
+    {
+      "beta": 0.0,
+      "amplitude": 0.16,
+      "h": 0.3,
+      "n": 30,
+      "m_refinado": 0.5396722192133149,
+      "L_refinado": 2.4603277807866855,
+      "discrepancia_referencia_normal": 1.8956790310233905e-11,
+      "discrepancia_referencia_forcada": 3.4145856408953702e-12,
+      "maior_residuo_EB": 9.567755952450554e-15
+    },
+    {
+      "beta": 0.65,
+      "amplitude": 0.16,
+      "h": 0.3,
+      "n": 30,
+      "m_refinado": 0.5396722192133149,
+      "L_refinado": 2.4603277807866855,
+      "discrepancia_referencia_normal": 1.8956790310233905e-11,
+      "discrepancia_referencia_forcada": 8.770473837361284e-12,
+      "maior_residuo_EB": 9.567755952450554e-15
+    }
+  ]
+}

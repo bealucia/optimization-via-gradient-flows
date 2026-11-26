@@ -61,3 +61,28 @@ class CoupledNonQuadratic:
         coupling = -self.epsilon*np.sin(x[0]+x[1])
         return np.array(((1.0+coupling, coupling),
                          (coupling, self.kappa+coupling)), dtype=float)
+
+
+    def sharp_bounds(self):
+        """Constantes globais ótimas m* e L* para a família acoplada."""
+        A=np.diag((1.,self.kappa))
+        vv=np.ones((2,2))
+        m=float(np.linalg.eigvalsh(A-self.epsilon*vv)[0])
+        L=float(np.linalg.eigvalsh(A+self.epsilon*vv)[-1])
+        return m,L
+
+    def gradient_gap_bound(self, other):
+        """Majorante global para ||grad f_eps-grad f_eps'||; kappa igual."""
+        if not isinstance(other,CoupledNonQuadratic) or self.kappa!=other.kappa:
+            raise ValueError('Necessário mesmo kappa na comparação de epsilon')
+        return float(2*np.sqrt(2)*abs(self.epsilon-other.epsilon))
+
+    def implicit_newton_jacobian(self, x, y):
+        """D_y[H(y)(y-x)+grad f(x)] para Newton implícito de Harder.
+
+        A terceira derivada da perturbação trigonométrica entra via
+        -epsilon*cos(y1+y2)*sum(y-x)*ones(2,2).
+        """
+        x, y = self._x(x), self._x(y)
+        return (self.hessian(y)
+                -self.epsilon*np.cos(y.sum())*(y-x).sum()*np.ones((2, 2)))

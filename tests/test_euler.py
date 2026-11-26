@@ -73,3 +73,20 @@ def test_invalid_step_rejected(quadratic_case):
         forward_euler(grad, x0, -0.1, 10)
     with pytest.raises(ValueError):
         backward_euler(grad, hess, x0, 0.0, 10)
+
+
+def test_backward_small_residual_does_not_freeze_far_above_roundoff():
+    """O criterio interno relativo nao congela passos de EB perto da solucao."""
+    from src.problems.strongly_convex import StronglyConvex
+
+    problem = StronglyConvex(100.0)
+    h, n_steps = 4.0, 40
+    x0 = np.array([1.0, 1.0])
+    X, info = backward_euler(problem.gradient, problem.hessian, x0, h, n_steps)
+
+    assert X.shape == (n_steps + 1, 2)
+    assert info["status"] == "Fixed Steps"
+    assert info["zero_update_steps"] == 0
+    assert np.all(np.any(X[1:] != X[:-1], axis=1))
+    assert np.all(np.linalg.norm(X[1:], axis=1) < np.linalg.norm(X[:-1], axis=1))
+    assert np.linalg.norm(X[-1]) < 1e-25

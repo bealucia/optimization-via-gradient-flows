@@ -1,0 +1,125 @@
+caso,metodo,rodada,repeticoes_no_bloco,tempo_medio_ms,status
+Acoplada convexa,Classico,1,10,0.13407,Converged
+Acoplada convexa,Implicito,1,10,0.91196,Converged
+Acoplada convexa,Implicito,2,10,1.20307,Converged
+Acoplada convexa,Classico,2,10,0.13806,Converged
+Acoplada convexa,Classico,3,10,0.13333,Converged
+Acoplada convexa,Implicito,3,10,0.95039,Converged
+Acoplada convexa,Implicito,4,10,0.90116,Converged
+Acoplada convexa,Classico,4,10,0.14853,Converged
+Acoplada convexa,Classico,5,10,0.158,Converged
+Acoplada convexa,Implicito,5,10,1.14091,Converged
+Acoplada convexa,Implicito,6,10,0.88047,Converged
+Acoplada convexa,Classico,6,10,0.13839,Converged
+Acoplada convexa,Classico,7,10,0.13102,Converged
+Acoplada convexa,Implicito,7,10,0.96574,Converged
+Acoplada convexa,Implicito,8,10,0.91019,Converged
+Acoplada convexa,Classico,8,10,0.13674,Converged
+Acoplada convexa,Classico,9,10,0.1334,Converged
+Acoplada convexa,Implicito,9,10,0.8657,Converged
+Acoplada convexa,Implicito,10,10,0.94086,Converged
+Acoplada convexa,Classico,10,10,0.13965,Converged
+Acoplada convexa,Classico,11,10,0.1339,Converged
+Acoplada convexa,Implicito,11,10,0.88345,Converged
+Acoplada convexa,Implicito,12,10,0.87539,Converged
+Acoplada convexa,Classico,12,10,0.13665,Converged
+Acoplada convexa,Classico,13,10,0.17673,Converged
+Acoplada convexa,Implicito,13,10,0.90922,Converged
+Acoplada convexa,Implicito,14,10,1.02685,Converged
+Acoplada convexa,Classico,14,10,0.2243,Converged
+Acoplada convexa,Classico,15,10,0.24754,Converged
+Acoplada convexa,Implicito,15,10,1.62233,Converged
+Acoplada convexa,Implicito,16,10,0.99569,Converged
+Acoplada convexa,Classico,16,10,0.13629,Converged
+Acoplada convexa,Classico,17,10,0.13072,Converged
+Acoplada convexa,Implicito,17,10,0.9049,Converged
+Acoplada convexa,Implicito,18,10,0.88666,Converged
+Acoplada convexa,Classico,18,10,0.13847,Converged
+Acoplada convexa,Classico,19,10,0.13292,Converged
+Acoplada convexa,Implicito,19,10,0.95042,Converged
+Acoplada convexa,Implicito,20,10,0.88767,Converged
+Acoplada convexa,Classico,20,10,0.1446,Converged
+Acoplada convexa,Classico,21,10,0.13257,Converged
+Acoplada convexa,Implicito,21,10,0.89255,Converged
+Acoplada convexa,Implicito,22,10,1.04782,Converged
+Acoplada convexa,Classico,22,10,0.15501,Converged
+Acoplada convexa,Classico,23,10,0.15443,Converged
+Acoplada convexa,Implicito,23,10,0.89557,Converged
+Acoplada convexa,Implicito,24,10,1.1835,Converged
+Acoplada convexa,Classico,24,10,0.18358,Converged
+Acoplada convexa,Classico,25,10,0.1853,Converged
+Acoplada convexa,Implicito,25,10,1.71754,Converged
+Acoplada convexa,Implicito,26,10,1.28492,Converged
+Acoplada convexa,Classico,26,10,0.19466,Converged
+Acoplada convexa,Classico,27,10,0.22155,Converged
+Acoplada convexa,Implicito,27,10,1.59124,Converged
+Acoplada convexa,Implicito,28,10,1.54343,Converged
+Acoplada convexa,Classico,28,10,0.18131,Converged
+Acoplada convexa,Classico,29,10,0.19788,Converged
+Acoplada convexa,Implicito,29,10,1.83307,Converged
+Acoplada convexa,Implicito,30,10,2.42271,Converged
+Acoplada convexa,Classico,30,10,0.33042,Converged
+Acoplada convexa,Classico,31,10,0.31135,Converged
+Acoplada convexa,Implicito,31,10,1.55438,Converged
+Sela não quadrática,Classico,1,10,0.22559,Converged
+Sela não quadrática,Implicito,1,10,1.671,Converged
+Sela não quadrática,Implicito,2,10,1.3757,Converged
+Sela não quadrática,Classico,2,10,0.17626,Converged
+Sela não quadrática,Classico,3,10,0.19757,Converged
+Sela não quadrática,Implicito,3,10,1.44609,Converged
+Sela não quadrática,Implicito,4,10,1.37541,Converged
+Sela não quadrática,Classico,4,10,0.14363,Converged
+Sela não quadrática,Classico,5,10,0.15611,Converged
+Sela não quadrática,Implicito,5,10,1.41819,Converged
+Sela não quadrática,Implicito,6,10,1.16919,Converged
+Sela não quadrática,Classico,6,10,0.14075,Converged
+Sela não quadrática,Classico,7,10,0.17549,Converged
+Sela não quadrática,Implicito,7,10,1.09898,Converged
+Sela não quadrática,Implicito,8,10,1.37172,Converged
+Sela não quadrática,Classico,8,10,0.20304,Converged
+Sela não quadrática,Classico,9,10,0.19322,Converged
+Sela não quadrática,Implicito,9,10,1.35484,Converged
+Sela não quadrática,Implicito,10,10,0.90393,Converged
+Sela não quadrática,Classico,10,10,0.11785,Converged
+Sela não quadrática,Classico,11,10,0.11443,Converged
+Sela não quadrática,Implicito,11,10,0.99056,Converged
+Sela não quadrática,Implicito,12,10,1.37098,Converged
+Sela não quadrática,Classico,12,10,0.15935,Converged
+Sela não quadrática,Classico,13,10,0.14612,Converged
+Sela não quadrática,Implicito,13,10,0.95817,Converged
+Sela não quadrática,Implicito,14,10,1.27013,Converged
+Sela não quadrática,Classico,14,10,0.14158,Converged
+Sela não quadrática,Classico,15,10,0.1547,Converged
+Sela não quadrática,Implicito,15,10,0.75616,Converged
+Sela não quadrática,Implicito,16,10,1.18071,Converged
+Sela não quadrática,Classico,16,10,0.17076,Converged
+Sela não quadrática,Classico,17,10,0.13912,Converged
+Sela não quadrática,Implicito,17,10,1.25655,Converged
+Sela não quadrática,Implicito,18,10,1.63385,Converged
+Sela não quadrática,Classico,18,10,0.25228,Converged
+Sela não quadrática,Classico,19,10,0.17445,Converged
+Sela não quadrática,Implicito,19,10,1.8208,Converged
+Sela não quadrática,Implicito,20,10,1.3686,Converged
+Sela não quadrática,Classico,20,10,0.13601,Converged
+Sela não quadrática,Classico,21,10,0.12159,Converged
+Sela não quadrática,Implicito,21,10,0.77694,Converged
+Sela não quadrática,Implicito,22,10,0.77311,Converged
+Sela não quadrática,Classico,22,10,0.12038,Converged
+Sela não quadrática,Classico,23,10,0.11966,Converged
+Sela não quadrática,Implicito,23,10,0.76859,Converged
+Sela não quadrática,Implicito,24,10,0.7827,Converged
+Sela não quadrática,Classico,24,10,0.14771,Converged
+Sela não quadrática,Classico,25,10,0.18273,Converged
+Sela não quadrática,Implicito,25,10,0.84278,Converged
+Sela não quadrática,Implicito,26,10,1.32686,Converged
+Sela não quadrática,Classico,26,10,0.16373,Converged
+Sela não quadrática,Classico,27,10,0.17842,Converged
+Sela não quadrática,Implicito,27,10,1.18209,Converged
+Sela não quadrática,Implicito,28,10,1.33158,Converged
+Sela não quadrática,Classico,28,10,0.1936,Converged
+Sela não quadrática,Classico,29,10,0.17814,Converged
+Sela não quadrática,Implicito,29,10,1.27997,Converged
+Sela não quadrática,Implicito,30,10,1.6563,Converged
+Sela não quadrática,Classico,30,10,0.22933,Converged
+Sela não quadrática,Classico,31,10,0.23457,Converged
+Sela não quadrática,Implicito,31,10,1.62154,Converged

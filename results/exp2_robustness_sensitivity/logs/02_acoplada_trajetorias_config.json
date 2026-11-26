@@ -1,0 +1,32 @@
+{
+  "problema": "CoupledNonQuadratic",
+  "kappa": 2.0,
+  "epsilon": 0.35,
+  "m": 0.30000000000000004,
+  "L": 2.7,
+  "x0": [
+    1.2,
+    0.8
+  ],
+  "T": 3.0,
+  "regimes": [
+    {
+      "h": 0.15,
+      "N": 20
+    },
+    {
+      "h": 0.6,
+      "N": 5
+    }
+  ],
+  "solvers_referencia": [
+    "Radau",
+    "DOP853"
+  ],
+  "rtol": 1e-11,
+  "atol": 1e-13,
+  "max_discrepancia_referencias": 7.284858072641261e-11,
+  "angulo_inicial_graus": 16.238543660540277,
+  "angulo_final_graus": 1.9770727124032452,
+  "nota": "Erros finais e máximos na malha t_k, com mesmo T nos dois passos. A anotação mostra o máximo na malha, não o erro final. Referência contínua é numérica, não exata; direções da Hessiana variam com o estado."
+}

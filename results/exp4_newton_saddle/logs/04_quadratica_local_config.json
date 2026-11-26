@@ -1,0 +1,21 @@
+{
+  "funcao": "g_kappa,epsilon acoplada",
+  "kappa": 2.0,
+  "epsilon": 0.35,
+  "x0": [
+    0.7,
+    0.42
+  ],
+  "r_min": 0.015,
+  "r_max": 0.6,
+  "n_radii": 20,
+  "ajuste_local_r_max": 0.12,
+  "slopes": {
+    "Classico": 2.0315039444904714,
+    "Implicito": 1.9689744024721936
+  },
+  "seed": "passo clássico de Newton, sem conhecimento da raiz",
+  "criterio_gradiente": 1e-13,
+  "status_implicit": "Converged",
+  "nota": "O custo de jacobianas internas inclui derivadas adicionais não representadas pela contagem de Hessianas."
+}

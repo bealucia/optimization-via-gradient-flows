@@ -1,0 +1,19 @@
+cenario,condicao_inicial,composicao_espectral,dimension,kappa_hessian,status_EF,status_EB,iteracoes_EF,iteracoes_EB,T_EF_mediana_s,T_EB_mediana_s,resolvedor_EB,razao_EF_div_EB
+extremos,Modos espectrais extremos,x0 - x* = v_1 + v_n,20,10.0,Converged,Converged,73,20,0.0008951998315751553,0.0005409999284893274,LU,1.6547134009331304
+extremos,Modos espectrais extremos,x0 - x* = v_1 + v_n,20,100.0,Converged,Converged,761,20,0.00739099970087409,0.00048280018381774426,LU,15.308609956255054
+extremos,Modos espectrais extremos,x0 - x* = v_1 + v_n,20,1000.0,Converged,Converged,7669,20,0.08787250006571412,0.0007970996666699648,LU,110.24029207391112
+extremos,Modos espectrais extremos,x0 - x* = v_1 + v_n,60,10.0,Converged,Converged,73,20,0.0008517000824213028,0.0013645000290125608,LU,0.6241847301664385
+extremos,Modos espectrais extremos,x0 - x* = v_1 + v_n,60,100.0,Converged,Converged,761,20,0.014117399929091334,0.0011662000324577093,LU,12.105470362009514
+extremos,Modos espectrais extremos,x0 - x* = v_1 + v_n,60,1000.0,Converged,Converged,7669,20,0.09374319994822145,0.0006331999320536852,LU,148.04676248808178
+extremos,Modos espectrais extremos,x0 - x* = v_1 + v_n,120,10.0,Converged,Converged,73,20,0.0030490001663565636,0.004934400320053101,LU,0.6179069326754081
+extremos,Modos espectrais extremos,x0 - x* = v_1 + v_n,120,100.0,Converged,Converged,761,20,0.015009799972176552,0.001953100087121129,LU,7.685115612431828
+extremos,Modos espectrais extremos,x0 - x* = v_1 + v_n,120,1000.0,Converged,Converged,7669,20,0.11251130001619458,0.005368399899452925,LU,20.958069838958945
+multimodal,Múltiplas componentes espectrais,x0 - x* = sqrt(2/n) * soma_i(v_i),20,10.0,Converged,Converged,68,19,0.0010565000120550394,0.0007017997559159994,LU,1.5054151888042195
+multimodal,Múltiplas componentes espectrais,x0 - x* = sqrt(2/n) * soma_i(v_i),20,100.0,Converged,Converged,698,19,0.006899300031363964,0.0004757000133395195,LU,14.503468231857614
+multimodal,Múltiplas componentes espectrais,x0 - x* = sqrt(2/n) * soma_i(v_i),20,1000.0,Converged,Converged,7030,19,0.07126539992168546,0.0005358001217246056,LU,133.0074351090106
+multimodal,Múltiplas componentes espectrais,x0 - x* = sqrt(2/n) * soma_i(v_i),60,10.0,Converged,Converged,66,19,0.0015183000359684229,0.001171099953353405,LU,1.2964734834296785
+multimodal,Múltiplas componentes espectrais,x0 - x* = sqrt(2/n) * soma_i(v_i),60,100.0,Converged,Converged,672,18,0.00725529994815588,0.0005879998207092285,LU,12.3389492524075
+multimodal,Múltiplas componentes espectrais,x0 - x* = sqrt(2/n) * soma_i(v_i),60,1000.0,Converged,Converged,6742,18,0.07590300007723272,0.0006093999836593866,LU,124.55366280360349
+multimodal,Múltiplas componentes espectrais,x0 - x* = sqrt(2/n) * soma_i(v_i),120,10.0,Converged,Converged,65,18,0.003335899906232953,0.003283000085502863,LU,1.0161132559708683
+multimodal,Múltiplas componentes espectrais,x0 - x* = sqrt(2/n) * soma_i(v_i),120,100.0,Converged,Converged,663,18,0.01700930017977953,0.003733500139787793,LU,4.555858991007381
+multimodal,Múltiplas componentes espectrais,x0 - x* = sqrt(2/n) * soma_i(v_i),120,1000.0,Converged,Converged,6617,18,0.10784529964439571,0.0031628001015633345,LU,34.09804482777431

@@ -41,7 +41,8 @@ def _info():
     return {
         "status": "Fixed Steps", "iterations": 0,
         "grad_evals": 0, "hess_evals": 0, "linear_solves": 0,
-        "inner_iterations": 0, "max_implicit_residual": 0.0,
+        "inner_iterations": 0, "max_implicit_residual": 0.0, "forcing_evals": 0,
+        "zero_update_steps": 0,
     }
 
 
@@ -51,16 +52,24 @@ def _finish(traj, info):
     return X, info
 
 
-def forward_euler(grad_f, x0, h, n_steps, tol_grad=None):
-    """x_{k+1}=x_k-h grad f(x_k); retorna (trajetoria, info)."""
+def forward_euler(grad_f, x0, h, n_steps, tol_grad=None, *, forcing=None):
+    """EF com forçamento opcional u(t_k); retorna (trajetória, info)."""
     x = _validate(x0, h, n_steps, tol_grad)
+    if forcing is not None and tol_grad is not None:
+        raise ValueError('Forçamento temporal exige n_steps fixos (tol_grad=None)')
     traj = [x.copy()]
     info = _info()
-    for _ in range(n_steps):
+    for k in range(n_steps):
         g = _grad(grad_f, x, info)
         if tol_grad is not None and np.linalg.norm(g) <= tol_grad:
             info["status"] = "Converged"
             return _finish(traj, info)
+        if forcing is not None:
+            uk = np.asarray(forcing(k*h), dtype=float)
+            info['forcing_evals'] += 1
+            if uk.shape != x.shape or not np.isfinite(uk).all():
+                raise ValueError('Forçamento EF inválido')
+            g = g - uk
         x = x - h * g
         if not np.all(np.isfinite(x)):
             info["status"] = "Numerical Failure"
@@ -74,14 +83,16 @@ def forward_euler(grad_f, x0, h, n_steps, tol_grad=None):
 
 def backward_euler(
     grad_f, hess_f, x0, h, n_steps,
-    tol_grad=None, inner_tol=1e-12, max_newton=15,
+    tol_grad=None, inner_tol=1e-12, max_newton=15, *, forcing=None,
 ):
-    """Euler implicito; resolve y-x+h grad f(y)=0 por Newton interno.
+    """Euler implícito: resolve y-x+h(grad f(y)-u(t_{k+1}))=0.
 
     Para a quadratica SPD, a equacao implicita e linear e Newton
     converge em uma atualizacao (salvo erros de arredondamento).
     """
     x = _validate(x0, h, n_steps, tol_grad)
+    if forcing is not None and tol_grad is not None:
+        raise ValueError('Forçamento temporal exige n_steps fixos (tol_grad=None)')
     if not np.isfinite(inner_tol) or inner_tol <= 0:
         raise ValueError("inner_tol deve ser positivo e finito")
     if not isinstance(max_newton, (int, np.integer)) or max_newton < 1:
@@ -90,22 +101,38 @@ def backward_euler(
     traj = [x.copy()]
     info = _info()
 
-    for _ in range(n_steps):
+    for k in range(n_steps):
         if tol_grad is not None:
             g = _grad(grad_f, x, info)
             if np.linalg.norm(g) <= tol_grad:
                 info["status"] = "Converged"
                 return _finish(traj, info)
 
+        uk = np.zeros_like(x)
+        if forcing is not None:
+            uk = np.asarray(forcing((k+1)*h), dtype=float)
+            info['forcing_evals'] += 1
+            if uk.shape != x.shape or not np.isfinite(uk).all():
+                raise ValueError('Forçamento EB inválido')
         y = x.copy()
-        threshold = inner_tol * (1 + np.linalg.norm(x))
+        # Tolerancia relativa ao residuo inicial do proprio passo.
+        # O piso de arredondamento depende da escala dos termos da equacao,
+        # nao de uma constante absoluta, evitando passos congelados.
+        initial_residual = None
         success = False
         for j in range(max_newton + 1):
             g = _grad(grad_f, y, info)
-            F = y - x + h * g
+            F = y - x + h * (g-uk)
             residual = float(np.linalg.norm(F))
             if not np.isfinite(residual):
                 raise RuntimeError("residuo implicito nao finito")
+            if j == 0:
+                initial_residual = residual
+            roundoff = 8 * np.finfo(float).eps * (
+                np.linalg.norm(y) + np.linalg.norm(x)
+                + h * np.linalg.norm(g - uk)
+            )
+            threshold = max(inner_tol * initial_residual, roundoff)
             if residual <= threshold:
                 success = True
                 info["max_implicit_residual"] = max(
@@ -128,6 +155,8 @@ def backward_euler(
             raise RuntimeError(
                 f"Newton interno nao convergiu: residuo={residual:.3e}"
             )
+        if np.array_equal(y, x):
+            info["zero_update_steps"] += 1
         x = y
         traj.append(x.copy())
 

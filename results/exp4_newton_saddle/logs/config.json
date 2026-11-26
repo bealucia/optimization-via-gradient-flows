@@ -1,0 +1,19 @@
+{
+  "x0": [
+    0.5,
+    1.0
+  ],
+  "T": 3.0,
+  "h": 0.1,
+  "n_steps": 30,
+  "steps_newton": [
+    0.5,
+    1.0,
+    1.5,
+    2.0,
+    2.1
+  ],
+  "n_steps_estabilidade": 32,
+  "referencias": "soluções analíticas exatas",
+  "observacao": "A origem é uma sela e f é ilimitada inferiormente; não interpretar como minimização."
+}

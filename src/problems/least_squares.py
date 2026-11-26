@@ -1,11 +1,28 @@
-"""Mínimos quadrados sintéticos, sob controle do espectro e com ruído inconsistente.
+"""Mínimos quadrados sintéticos com espectro controlado.
 
-A é m x n (m>n), posto coluna completo; cond_2(A.T@A)=kappa.
-O ruído é ortogonal ao espaço coluna, de modo que x_true é o mínimo
-exato em aritmética real, mas Ax=b não tem solução.
+A tem posto coluna completo, cond_2(A.T@A)=kappa, e o ruído em b é
+ortogonal à imagem de A: o minimizador é conhecido mesmo quando Ax=b
+é inconsistente. As condições iniciais diferem apenas na distribuição
+das componentes do erro inicial pela base de autovetores de A.T@A.
 """
 from dataclasses import dataclass
 import numpy as np
+
+
+# Identificadores antigos preservados para compatibilidade com os testes e CSVs.
+# Os títulos e fórmulas são usados em todos os gráficos do Experimento 3.
+INIT_MODE_PRESENTATION = {
+    'extremos': {
+        'titulo': 'Modos espectrais extremos',
+        'formula_latex': r'$x_0-x^*=v_1+v_n$',
+        'formula_texto': 'x0 - x* = v_1 + v_n',
+    },
+    'multimodal': {
+        'titulo': 'Múltiplas componentes espectrais',
+        'formula_latex': r'$x_0-x^*=\sqrt{2/n}\sum_i v_i$',
+        'formula_texto': 'x0 - x* = sqrt(2/n) * soma_i(v_i)',
+    },
+}
 
 
 @dataclass
@@ -35,8 +52,8 @@ def make_problem(n, kappa, seed=2026, oversampling=2, noise_scale=.05,
                  init_mode="extremos"):
     if not (isinstance(n, int) and n >= 2 and np.isfinite(kappa) and kappa >= 1):
         raise ValueError('Exigir n>=2 inteiro e kappa>=1 finito')
-    if init_mode not in ("extremos", "multimodal"):
-        raise ValueError("init_mode deve ser extremos ou multimodal")
+    if init_mode not in INIT_MODE_PRESENTATION:
+        raise ValueError(f"init_mode deve pertencer a {tuple(INIT_MODE_PRESENTATION)}")
     if not isinstance(oversampling, int) or oversampling < 2:
         raise ValueError("oversampling deve ser inteiro >= 2")
     if not np.isfinite(noise_scale) or noise_scale <= 0:
@@ -57,8 +74,9 @@ def make_problem(n, kappa, seed=2026, oversampling=2, noise_scale=.05,
         raise RuntimeError('Ruído ortogonal degenerado')
     noise = noise_scale*orth_noise/norm
     b = A @ x_star + noise
-    # Mesma distância inicial sqrt(2) entre cenários. Na base V, colunas
-    # correspondem aos valores singulares em ordem crescente.
+    # Mesma distância inicial sqrt(2) nos dois cenários.
+    # As colunas de V são os autovetores, em ordem crescente de autovalor.
+    # Extremos: v_1 + v_n; múltiplas componentes: sqrt(2/n) * soma_i(v_i).
     if init_mode == "extremos":
         modal = np.zeros(n)
         modal[0] = modal[-1] = 1.0

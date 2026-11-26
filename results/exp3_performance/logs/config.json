@@ -1,0 +1,74 @@
+{
+  "dimensions": [
+    20,
+    60,
+    120
+  ],
+  "kappas": [
+    10.0,
+    100.0,
+    1000.0
+  ],
+  "repeats": 5,
+  "scenarios": [
+    "extremos",
+    "multimodal"
+  ],
+  "cenario_graficos": [
+    "extremos"
+  ],
+  "condicoes_iniciais": {
+    "extremos": {
+      "condicao_inicial": "Modos espectrais extremos",
+      "composicao_espectral": "x0 - x* = v_1 + v_n"
+    },
+    "multimodal": {
+      "condicao_inicial": "Múltiplas componentes espectrais",
+      "composicao_espectral": "x0 - x* = sqrt(2/n) * soma_i(v_i)"
+    }
+  },
+  "seed": 2026,
+  "tol_grad": 1e-06,
+  "max_steps": 100000,
+  "h_EF": "1.8/kappa",
+  "h_EB": 1.0,
+  "metodos_EB_avaliados": [
+    "Cholesky",
+    "LU",
+    "QR",
+    "SVD"
+  ],
+  "resolvedor_EB_selecionado": "LU",
+  "resolvedor_EB_comparacao": "LU",
+  "criterio_selecao": "Menor média geométrica das razões tempo / mais rápido por instância; exige tolerância e resíduo relativo <= 1e-8 em toda a grade",
+  "metodos_comparados": [
+    "EF-direto",
+    "EF-Gram",
+    "LU"
+  ],
+  "ambiente": {
+    "python": "3.12.10",
+    "numpy": "2.4.4",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "plataforma": "Windows-11-10.0.26300-SP0",
+    "cpu_count": 12,
+    "openblas_threads": null,
+    "omp_threads": null,
+    "mkl_threads": null,
+    "biblioteca_numerica": "Build Dependencies:\n  blas:\n    detection method: pkgconfig\n    found: true\n    include directory: C:/Users/runneradmin/AppData/Local/Temp/cibw-run-mo_5b201/cp312-win_amd64/build/venv/Lib/site-packages/scipy_openblas64/include\n    lib directory: C:/Users/runneradmin/AppData/Local/Temp/cibw-run-mo_5b201/cp312-win_amd64/build/venv/Lib/site-packages/scipy_openblas64/lib\n    name: scipy-openblas\n    openblas configuration: OpenBLAS 0.3.31.188.0  USE64BITINT DYNAMIC_ARCH NO_AFFINITY\n      Haswell MAX_THREADS=24\n    pc file directory: D:/a/numpy-release/numpy-release/.openblas\n    version: 0.3.31.188.0\n  lapack:\n    detection method: pkgconfig\n    found: true\n    include directory: C:/Users/runneradmin/AppData/Local/Temp/cibw-run-mo_5b201/cp312-win_amd64/build/venv/Lib/site-packages/scipy_openblas64/include\n    lib directory: C:/Users/runneradmin/AppData/Local/Temp/cibw-run-mo_5b201/cp312-win_amd64/build/venv/Lib/site-packages/scipy_openblas64/lib\n    name: scipy-openblas\n    openblas configuration: OpenBLAS 0.3.31.188.0  USE64BITINT DYNAMIC_ARCH NO_AFFINITY\n      Haswell MAX_THREADS=24\n    pc file directory: D:/a/numpy-release/numpy-release/.openblas\n    version: 0.3.31.188.0\nCompilers:\n  c:\n    commands: cl\n    linker: link\n    name: msvc\n    version: 19.44.35225\n  c++:\n    commands: cl\n    linker: link\n    name: msvc\n    version: 19.44.35225\n  cython:\n    commands: cython\n    linker: cython\n    name: cython\n    version: 3.2.4\nMachine Information:\n  build:\n    cpu: x86_64\n    endian: little\n    family: x86_64\n    system: windows\n  host:\n    cpu: x86_64\n    endian: little\n    family: x86_64\n    system: windows\nPython Information:\n  path: C:\\Users\\runneradmin\\AppData\\Local\\Temp\\build-env-z5k2oeff\\Scripts\\python.exe\n  version: '3.12'\nSIMD Extensions:\n  baseline:\n  - X86_V2\n  found:\n  - X86_V3\n\n"
+  },
+  "notas": [
+    "As duas condições iniciais integram as medições; somente modos extremos aparecem nos gráficos principais.",
+    "Mesmas instâncias nas duas etapas; escolha descritiva, não validação externa.",
+    "O nome do melhor resolvedor é relativo à grade e à máquina, não universal.",
+    "Cada resolvedor EB tem o mesmo monitoramento do gradiente original.",
+    "EF-direto calcula A.T@(A@x-b); EF-Gram pré-computa G=A.T@A.",
+    "EB: fatoração prévia e solução de sistemas reaproveitadas em cada passo.",
+    "Passos distintos: comparação de custo até tolerância, não erro de integração.",
+    "Tempo total = preparação + laço; dados sintéticos gerados antes do cronômetro.",
+    "Resíduos dos passos EB auditados separadamente e fora do cronômetro.",
+    "NC ou Max Steps não são divergência matemática.",
+    "Medianas dependem do hardware; repetir na máquina do TCC."
+  ]
+}

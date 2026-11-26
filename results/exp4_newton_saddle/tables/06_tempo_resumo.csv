@@ -1,0 +1,5 @@
+caso,metodo,status,iteracoes_externas,avaliacoes_solver_nfev,avaliacoes_residuo_interno,avaliacoes_jacobiana_interna,norma_gradiente_final,erro_final_ao_ponto_critico,tempo_mediano_ms,tempo_q1_ms,tempo_q3_ms,numero_rodadas,chamadas_por_rodada,tolerancia_gradiente,observacao
+Acoplada convexa,Classico,Converged,5,0,0,0,4.448115833461971e-16,3.516544354695096e-16,0.1446,0.13518,0.18444,31,10,1e-12,"Tempo de execução medido, não tempo contínuo da EDO"
+Acoplada convexa,Implicito,Converged,5,34,39,10,8.419351412979206e-31,6.656081721592806e-31,0.95042,0.898365,1.243995,31,10,1e-12,"Tempo de execução medido, não tempo contínuo da EDO"
+Sela não quadrática,Classico,Converged,4,0,0,0,4.35496835198326e-17,3.4429047825542414e-17,0.16373,0.14116499999999998,0.187975,31,10,1e-12,"Tempo de execução medido, não tempo contínuo da EDO"
+Sela não quadrática,Implicito,Converged,4,32,36,9,2.8948377281744513e-26,2.2885701694046628e-26,1.27997,0.9743649999999999,1.3755549999999999,31,10,1e-12,"Tempo de execução medido, não tempo contínuo da EDO"

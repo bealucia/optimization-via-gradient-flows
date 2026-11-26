@@ -10,7 +10,7 @@ from src.problems.quadratic import quadratic_matrix
 from src.problems import saddle
 from src.methods.euler import forward_euler, backward_euler
 from src.methods.newton import newton_damped
-from src.experiments.exp2_nonquadratic import (
+from src.experiments.exp2_robustness_sensitivity import (
     experiment_trajectory_robustness, experiment_implicit_residual)
 from src.experiments.exp4_newton_saddle import experiment_saddle
 
@@ -94,9 +94,9 @@ def test_experimentos_novos_gravam_saida_em_pasta_temporaria(tmp_path):
     assert len(a)>100 and len(b)==5
     assert len(c)>50 and len(d)>80
     for path in [
-        tmp_path/'exp2_nonquadratic/figures/06_trajetorias_perturbacoes.png',
-        tmp_path/'exp2_nonquadratic/figures/07_residuo_implicito.png',
-        tmp_path/'exp2_nonquadratic/tables/06_equacao_variacional.csv',
+        tmp_path/'exp2_robustness_sensitivity/figures/auxiliares/trajetorias_perturbacoes.png',
+        tmp_path/'exp2_robustness_sensitivity/figures/auxiliares/residuo_implicito.png',
+        tmp_path/'exp2_robustness_sensitivity/tables/auxiliares/equacao_variacional.csv',
         tmp_path/'exp4_newton_saddle/figures/01_sela_fluxos_e_discretizacoes.png',
         tmp_path/'exp4_newton_saddle/tables/02_estabilidade_newton.csv',
     ]:

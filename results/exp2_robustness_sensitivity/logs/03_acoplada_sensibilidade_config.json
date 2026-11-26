@@ -1,0 +1,38 @@
+{
+  "problema": "CoupledNonQuadratic",
+  "kappa": 2.0,
+  "epsilon": 0.35,
+  "m": 0.30000000000000004,
+  "L": 2.7,
+  "m_refinado": 0.5396722192133149,
+  "L_refinado": 2.4603277807866855,
+  "a": [
+    1.2,
+    0.8
+  ],
+  "b": [
+    1.28,
+    0.74
+  ],
+  "h": 0.3,
+  "N": 10,
+  "T": 3.0,
+  "direcao_diferenca_finita": [
+    1.0,
+    0.0
+  ],
+  "eps_fd": 1e-05,
+  "qef": 0.8380983342360055,
+  "qeb": 0.860658031110113,
+  "max_erro_variacional": 3.641701484438523e-07,
+  "max_sensibilidade_cruzada": 0.10700815710532315,
+  "max_discrepancia_referencias": 1.1781751402030975e-10,
+  "max_residuo_EB": 9.567755952450554e-15,
+  "solvers_referencia": [
+    "Radau",
+    "DOP853"
+  ],
+  "rtol": 1e-11,
+  "atol": 1e-13,
+  "nota": "Sensibilidade cruzada e contração são propriedades distintas. Limite contínuo e fatores discretos usam m_*, L_* globais; os dados numéricos das trajetórias não são alterados. Curva contínua é referência numérica de alta precisão."
+}

@@ -1,0 +1,21 @@
+{
+  "problema": "CoupledNonQuadratic",
+  "a": [
+    1.2,
+    0.8
+  ],
+  "direcao": [
+    1.0,
+    0.0
+  ],
+  "eps_fd": 1e-05,
+  "T": 3.0,
+  "passos": [
+    0.3,
+    0.15,
+    0.075,
+    0.0375
+  ],
+  "discrepancia_referencia": 7.311433273660378e-11,
+  "max_erro_diferenca_finita": 3.7146331587976206e-07
+}

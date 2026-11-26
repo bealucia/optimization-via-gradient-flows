@@ -1,0 +1,45 @@
+{
+  "problema": "StronglyConvex",
+  "kappa": 100,
+  "m": 0.75,
+  "L": 100.25,
+  "x0": [
+    1.0,
+    1.0
+  ],
+  "passos_fixos": 40,
+  "estrategias": [
+    {
+      "metodo": "EF",
+      "h": 0.004987531172069825,
+      "rotulo": "EF: $h=0{,}5/L$"
+    },
+    {
+      "metodo": "EF",
+      "h": 0.017955112219451373,
+      "rotulo": "EF: $h=1{,}8/L$"
+    },
+    {
+      "metodo": "EF",
+      "h": 0.021945137157107233,
+      "rotulo": "EF: $h=2{,}2/L$"
+    },
+    {
+      "metodo": "EB",
+      "h": 0.017955112219451373,
+      "rotulo": "EB: $h=1{,}8/L$"
+    },
+    {
+      "metodo": "EB",
+      "h": 1.0,
+      "rotulo": "EB: $h=1$"
+    },
+    {
+      "metodo": "EB",
+      "h": 4.0,
+      "rotulo": "EB: $h=4$"
+    }
+  ],
+  "nota": "EF: 0<h<2/L é suficiente para descida global; h>=2/L não implica falha universal.",
+  "visualizacao": "EF e EB em painéis; o limite vertical de EF recorta apenas a curva crescente com anotação; valores EB <=1e-14 omitidos apenas do gráfico, sem patamar artificial; CSV integral. Os passos representam tempos físicos diferentes."
+}
