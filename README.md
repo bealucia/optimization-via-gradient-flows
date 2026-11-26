@@ -25,7 +25,7 @@ Generate the results of all four thesis experiments:
 
 ```bash
 python -m src.experiments.exp1_quadratic
-python -m src.experiments.exp2_robustness_sensitivity --analise principais
+python -m src.experiments.exp2_robustness_sensitivity
 python -m src.experiments.exp3_performance
 python -m src.experiments.exp4_newton_saddle
 ```
